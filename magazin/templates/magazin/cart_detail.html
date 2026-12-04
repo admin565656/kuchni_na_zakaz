@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .total { font-size: 24px; font-weight: bold; color: green; margin-top: 20px; }
+        .btn { display: inline-block; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 10px; }
+        .btn:hover { background: #0056b3; }
+        .btn-danger { background: #dc3545; padding: 5px 10px; text-decoration: none; color: white; border-radius: 3px; }
+        .btn-danger:hover { background: #c82333; }
+    </style>
+</head>
+<body>
+    <h1>Ваша корзина</h1>
+    <p><a href="{% url 'product_list' %}">← Вернуться в магазин</a></p>
+
+    {% if cart_items %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Кухня</th>
+                    <th>Цена</th>
+                    <th>Кол-во</th>
+                    <th>Сумма</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.product.price }} руб.</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.item_total }} руб.</td>
+                        <td><a href="{% url 'cart_remove' item.product.id %}" class="btn-danger">Удалить</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <p class="total">Итого: {{ total_price }} руб.</p>
+        
+        <!-- Вот та самая кнопка, которая теперь ведет на форму оформления -->
+        <a href="{% url 'order_create' %}" class="btn">Оформить заказ</a>
+
+    {% else %}
+        <p>Ваша корзина пуста.</p>
+        <a href="{% url 'product_list' %}" class="btn">Перейти к покупкам</a>
+    {% endif %}
+</body>
+</html>

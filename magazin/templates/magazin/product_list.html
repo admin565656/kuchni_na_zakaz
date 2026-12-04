@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин кухонь</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .grid { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+        .card { border: 1px solid #ccc; padding: 15px; width: 250px; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; }
+        .card img { max-width: 100%; height: 200px; object-fit: cover; border-radius: 4px; }
+        .price { color: green; font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+        .btn-cart { display: block; text-align: center; background: #28a745; color: white; padding: 10px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .btn-cart:hover { background: #218838; }
+        .cart-link { font-size: 18px; color: blue; text-decoration: none; font-weight: bold; }
+        .cart-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Наши кухни на заказ</h1>
+    
+    <!-- Ссылка на корзину -->
+    <p><a href="{% url 'cart_detail' %}" class="cart-link">🛒 Перейти в корзину</a></p>
+    
+    <div class="grid">
+        {% for product in products %}
+            <div class="card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <div style="height: 200px; background: #eee; display: flex; align-items: center; justify-content: center; border-radius: 4px;">Нет фото</div>
+                {% endif %}
+                
+                <div>
+                    <h3>{{ product.name }}</h3>
+                    <p>Категория: {{ product.category.name }}</p>
+                    <p>{{ product.description|truncatechars:50 }}</p>
+                </div>
+                
+                <div>
+                    <p class="price">{{ product.price }} руб.</p>
+                    <!-- Кнопка "В корзину" -->
+                    <a href="{% url 'cart_add' product.id %}" class="btn-cart">В корзину</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>Кухонь пока нет. Добавьте их через админку!</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
