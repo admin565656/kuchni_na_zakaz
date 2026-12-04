@@ -21,6 +21,17 @@
     <!-- Ссылка на корзину -->
     <p><a href="{% url 'cart_detail' %}" class="cart-link">🛒 Перейти в корзину</a></p>
     
+    <!-- Блок авторизации и регистрации -->
+    <p style="font-size: 16px; margin-bottom: 20px;">
+        {% if user.is_authenticated %}
+            👤 <a href="{% url 'profile' %}">Личный кабинет ({{ user.username }})</a> | 
+            <a href="{% url 'logout' %}" style="color: red;">Выйти</a>
+        {% else %}
+            🔑 <a href="{% url 'login' %}">Войти</a> | 
+            <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </p>
+    
     <div class="grid">
         {% for product in products %}
             <div class="card">

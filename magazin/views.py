@@ -1,5 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from .models import Product, Order, OrderItem
+from .forms import UserRegisterForm
 
 # --- ГЛАВНАЯ СТРАНИЦА ---
 def product_list(request):
@@ -46,20 +49,18 @@ def cart_remove(request, product_id):
 # --- ОФОРМЛЕНИЕ ЗАКАЗА ---
 def order_create(request):
     cart = request.session.get('cart', {})
-    
     if not cart:
-        return redirect('product_list') # Если корзина пуста, нечего оформлять
+        return redirect('product_list')
 
     if request.method == 'POST':
-        # Создаем сам заказ
         order = Order.objects.create(
+            user=request.user if request.user.is_authenticated else None,
             first_name=request.POST['first_name'],
             last_name=request.POST['last_name'],
             email=request.POST['email'],
             phone=request.POST['phone'],
             address=request.POST['address']
         )
-        # Переносим товары из корзины в базу данных
         for product_id, quantity in cart.items():
             product = get_object_or_404(Product, id=product_id)
             OrderItem.objects.create(
@@ -68,9 +69,26 @@ def order_create(request):
                 price=product.price,
                 quantity=quantity
             )
-        # Очищаем корзину после успешного оформления
         request.session['cart'] = {}
         return render(request, 'magazin/order_created.html', {'order': order})
     else:
-        # Если это просто заход на страницу (GET), показываем форму
         return render(request, 'magazin/order_create.html')
+
+# --- ЛИЧНЫЙ КАБИНЕТ ---
+@login_required
+def profile(request):
+    orders = Order.objects.filter(user=request.user).order_by('-created')
+    return render(request, 'magazin/profile.html', {'orders': orders})
+
+# --- РЕГИСТРАЦИЯ ---
+def register(request):
+    if request.method == 'POST':
+        form = UserRegisterForm(request.POST)
+        if form.is_valid():
+            form.save()
+            username = form.cleaned_data.get('username')
+            messages.success(request, f'Аккаунт {username} успешно создан! Теперь вы можете войти.')
+            return redirect('login')
+    else:
+        form = UserRegisterForm()
+    return render(request, 'registration/register.html', {'form': form})

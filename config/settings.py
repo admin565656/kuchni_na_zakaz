@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 
 from pathlib import Path
-import os  # <--- ДОБАВЛЕНО ДЛЯ РАБОТЫ С КАРТИНКАМИ
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-your-secret-key-here-replace-it-later' # Если у тебя тут был свой ключ, можешь оставить свой, но с этим тоже всё будет работать
+SECRET_KEY = 'django-insecure-your-secret-key-here-replace-it-later'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -38,7 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'magazin',  # <--- НАШЕ ПРИЛОЖЕНИЕ
+    'magazin',
 ]
 
 MIDDLEWARE = [
@@ -56,7 +56,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'], # <--- ДОБАВЛЕНО ДЛЯ ПОИСКА ШАБЛОНОВ
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -105,9 +105,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.0/topics/i18n/
 
-LANGUAGE_CODE = 'ru-ru'  # <--- СДЕЛАЛ РУССКИЙ ЯЗЫК
+LANGUAGE_CODE = 'ru-ru'
 
-TIME_ZONE = 'Europe/Moscow' # <--- СДЕЛАЛ МОСКОВСКОЕ ВРЕМЯ
+TIME_ZONE = 'Europe/Moscow'
 
 USE_I18N = True
 
@@ -129,3 +129,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # ==========================================
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+# ==========================================
+# НАСТРОЙКИ АВТОРИЗАЦИИ
+# ==========================================
+LOGIN_REDIRECT_URL = 'profile' # Куда перенаправлять после входа
+LOGOUT_REDIRECT_URL = 'product_list' # Куда перенаправлять после выхода

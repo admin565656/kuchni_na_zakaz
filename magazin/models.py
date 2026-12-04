@@ -1,4 +1,6 @@
+
 from django.db import models
+from django.contrib.auth.models import User  # <--- Добавили импорт пользователя
 
 # ==========================================
 # СТАРЫЕ МОДЕЛИ (КАТАЛОГ)
@@ -37,6 +39,9 @@ class Product(models.Model):
 # ==========================================
 
 class Order(models.Model):
+    # ДОБАВИЛИ ПОЛЕ ПОЛЬЗОВАТЕЛЯ:
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Пользователь")
+    
     first_name = models.CharField(max_length=50, verbose_name="Имя")
     last_name = models.CharField(max_length=50, verbose_name="Фамилия")
     email = models.EmailField(verbose_name="Email")
@@ -49,7 +54,7 @@ class Order(models.Model):
     class Meta:
         verbose_name = "Заказ"
         verbose_name_plural = "Заказы"
-        ordering = ('-created',) # Сначала новые заказы
+        ordering = ('-created',)
 
     def __str__(self):
         return f'Заказ №{self.id}'
