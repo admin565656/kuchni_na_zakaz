@@ -9,6 +9,7 @@
         th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
         th { background-color: #f2f2f2; }
         .btn { background: #dc3545; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 20px; }
+        .btn:hover { background: #c82333; }
     </style>
 </head>
 <body>
@@ -41,6 +42,9 @@
         <p>У вас пока нет заказов.</p>
     {% endif %}
     
-    <a href="{% url 'logout' %}" class="btn">Выйти из аккаунта</a>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn" style="border:none; cursor:pointer; font-size: 16px; font-family: inherit;">Выйти из аккаунта</button>
+    </form>
 </body>
 </html>
